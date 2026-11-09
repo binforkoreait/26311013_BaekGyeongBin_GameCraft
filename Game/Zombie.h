@@ -17,6 +17,10 @@ public:
 
     void Update(float dt, Vec2 target);
     float Speed() const;
+    bool Hit()
+    {
+        return --health_ == 0;
+    }
 
     Vec2 Position() const
     {
@@ -41,6 +45,7 @@ public:
 private:
     ZombieType type_;
     Vec2 position_;
+    int health_ = type_ == ZombieType::Heavy ? 5 : (type_ == ZombieType::Fast ? 1 : 2);
     SpriteAnimation animation_;
     bool facingLeft_ = false;
 };

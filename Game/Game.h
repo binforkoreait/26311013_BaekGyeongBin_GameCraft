@@ -14,6 +14,7 @@ public:
 
 private:
     void Reset();
+    void UpdateCombat(float dt);
     ResourceManager resources_;
     Player player_;
     ZombieManager zombies_;
@@ -22,6 +23,9 @@ private:
     GameStateController state_;
     GameRenderer renderer_;
     Bounds bounds_;
-    int health_ = 5;
-    float damageCooldown_ = 0, survival_ = 0;
+    MatchStatus match_;
+    std::vector<Bullet> bullets_;
+    std::vector<CombatEffect> effects_;
+    float damageCooldown_ = 0;
+    float fireCooldown_ = 0;
 };
