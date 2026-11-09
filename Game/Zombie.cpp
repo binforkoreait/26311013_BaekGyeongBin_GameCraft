@@ -16,8 +16,7 @@ float Zombie::Speed() const
 void Zombie::Update(float dt, Vec2 target)
 {
     const Vec2 offset = target - position_;
-    // Week 2 movement preview: stop near the player, without damage.
-    const float step = std::min(Speed() * dt, std::max(0.0f, offset.Length() - 48));
+    const float step = std::min(Speed() * dt, std::max(0.0f, offset.Length() - 28));
     position_ = position_ + offset.Normalized() * step;
     if (std::abs(offset.x) > 1)
     {

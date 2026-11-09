@@ -17,6 +17,12 @@ bool GameInput::Held(int key) const
     return state == EINPUT_DOWN || state == EINPUT_PRESS;
 }
 
+bool GameInput::Firing() const
+{
+    const int state = g2_GetMouseEvent(0);
+    return state == EINPUT_DOWN || state == EINPUT_PRESS || state == EINPUT_DBCLC;
+}
+
 Vec2 GameInput::Movement() const
 {
     return {float(Held('D')) - float(Held('A')), float(Held('S')) - float(Held('W'))};

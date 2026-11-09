@@ -7,6 +7,7 @@ public:
     void Update();
     bool Pressed(int key) const;
     bool Held(int key) const;
+    bool Firing() const;
     Vec2 Movement() const;
     Vec2 Mouse() const;
 
